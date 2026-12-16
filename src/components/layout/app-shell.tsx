@@ -1,11 +1,13 @@
 import AdminPanelSettingsOutlinedIcon from '@mui/icons-material/AdminPanelSettingsOutlined';
 import BadgeOutlinedIcon from '@mui/icons-material/BadgeOutlined';
+import BuildOutlinedIcon from '@mui/icons-material/BuildOutlined';
 import CloseIcon from '@mui/icons-material/Close';
 import DashboardOutlinedIcon from '@mui/icons-material/DashboardOutlined';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import HelpOutlineIcon from '@mui/icons-material/HelpOutlined';
 import Inventory2OutlinedIcon from '@mui/icons-material/Inventory2Outlined';
+import LabelOutlinedIcon from '@mui/icons-material/LabelOutlined';
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
 import LockResetOutlinedIcon from '@mui/icons-material/LockResetOutlined';
 import LogoutOutlinedIcon from '@mui/icons-material/LogoutOutlined';
@@ -80,6 +82,7 @@ export function AppShell({
   upcomingShipmentsEnabled?: boolean;
 }) {
   const pathname = useLocation({ select: (location) => location.pathname });
+  const [toolsOpen, setToolsOpen] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [shipmentsOpen, setShipmentsOpen] = useState(true);
   const theme = useTheme();
@@ -157,6 +160,29 @@ export function AppShell({
       </List>
       {user?.role === 'admin' ? (
         <>
+          <List component="nav" aria-label="Tools">
+            <ListItemButton aria-expanded={toolsOpen} onClick={() => setToolsOpen(!toolsOpen)}>
+              <ListItemIcon>
+                <BuildOutlinedIcon fontSize="small" />
+              </ListItemIcon>
+              <ListItemText primary="Tools" />
+              {toolsOpen ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+            </ListItemButton>
+            <Collapse in={toolsOpen} unmountOnExit>
+              <ListItemButton
+                component={Link}
+                to="/admin/sample-labels"
+                selected={pathname === '/admin/sample-labels'}
+                onClick={() => setMobileOpen(false)}
+                sx={{ pl: 4 }}
+              >
+                <ListItemIcon>
+                  <LabelOutlinedIcon fontSize="small" />
+                </ListItemIcon>
+                <ListItemText primary="Sample Labels" />
+              </ListItemButton>
+            </Collapse>
+          </List>
           <Divider sx={{ my: 2 }} />
           <Stack direction="row" spacing={1} sx={{ alignItems: 'center', px: 2, pb: 1 }}>
             <AdminPanelSettingsOutlinedIcon color="action" fontSize="small" />
@@ -222,7 +248,10 @@ export function AppShell({
           color="inherit"
           startIcon={<LogoutOutlinedIcon />}
           disabled={signOutPending}
-          onClick={onSignOut}
+          onClick={() => {
+            if (window.dispatchEvent(new Event('grd-before-sign-out', { cancelable: true })))
+              onSignOut();
+          }}
         >
           {signOutPending ? 'Signing out…' : 'Sign out'}
         </Button>

@@ -16,6 +16,7 @@ import { Route as LoginRouteImport } from './../routes/login';
 import { Route as QuotesRouteImport } from './../routes/quotes';
 import { Route as ShipmentsRouteImport } from './../routes/shipments';
 import { Route as UpcomingShipmentsRouteImport } from './../routes/upcoming-shipments';
+import { Route as AdminSampleLabelsRouteImport } from './../routes/admin.sample-labels';
 import { Route as AdminShippingProvidersRouteImport } from './../routes/admin.shipping-providers';
 import { Route as AdminUpcomingShipmentsRouteImport } from './../routes/admin.upcoming-shipments';
 import { Route as QuotesIndexRouteImport } from './../routes/quotes.index';
@@ -63,6 +64,11 @@ const ShipmentsRoute = ShipmentsRouteImport.update({
 const UpcomingShipmentsRoute = UpcomingShipmentsRouteImport.update({
   id: '/upcoming-shipments',
   path: '/upcoming-shipments',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const AdminSampleLabelsRoute = AdminSampleLabelsRouteImport.update({
+  id: '/admin/sample-labels',
+  path: '/admin/sample-labels',
   getParentRoute: () => rootRouteImport,
 } as any);
 const AdminShippingProvidersRoute = AdminShippingProvidersRouteImport.update({
@@ -139,6 +145,7 @@ export interface FileRoutesByFullPath {
   '/quotes': typeof QuotesRouteWithChildren;
   '/shipments': typeof ShipmentsRouteWithChildren;
   '/upcoming-shipments': typeof UpcomingShipmentsRoute;
+  '/admin/sample-labels': typeof AdminSampleLabelsRoute;
   '/admin/shipping-providers': typeof AdminShippingProvidersRoute;
   '/admin/upcoming-shipments': typeof AdminUpcomingShipmentsRoute;
   '/quotes/$comparisonId': typeof QuotesComparisonIdRoute;
@@ -159,6 +166,7 @@ export interface FileRoutesByTo {
   '/help': typeof HelpRoute;
   '/login': typeof LoginRoute;
   '/upcoming-shipments': typeof UpcomingShipmentsRoute;
+  '/admin/sample-labels': typeof AdminSampleLabelsRoute;
   '/admin/shipping-providers': typeof AdminShippingProvidersRoute;
   '/admin/upcoming-shipments': typeof AdminUpcomingShipmentsRoute;
   '/quotes/$comparisonId': typeof QuotesComparisonIdRoute;
@@ -182,6 +190,7 @@ export interface FileRoutesById {
   '/quotes': typeof QuotesRouteWithChildren;
   '/shipments': typeof ShipmentsRouteWithChildren;
   '/upcoming-shipments': typeof UpcomingShipmentsRoute;
+  '/admin/sample-labels': typeof AdminSampleLabelsRoute;
   '/admin/shipping-providers': typeof AdminShippingProvidersRoute;
   '/admin/upcoming-shipments': typeof AdminUpcomingShipmentsRoute;
   '/quotes/$comparisonId': typeof QuotesComparisonIdRoute;
@@ -206,6 +215,7 @@ export interface FileRouteTypes {
     | '/quotes'
     | '/shipments'
     | '/upcoming-shipments'
+    | '/admin/sample-labels'
     | '/admin/shipping-providers'
     | '/admin/upcoming-shipments'
     | '/quotes/$comparisonId'
@@ -226,6 +236,7 @@ export interface FileRouteTypes {
     | '/help'
     | '/login'
     | '/upcoming-shipments'
+    | '/admin/sample-labels'
     | '/admin/shipping-providers'
     | '/admin/upcoming-shipments'
     | '/quotes/$comparisonId'
@@ -248,6 +259,7 @@ export interface FileRouteTypes {
     | '/quotes'
     | '/shipments'
     | '/upcoming-shipments'
+    | '/admin/sample-labels'
     | '/admin/shipping-providers'
     | '/admin/upcoming-shipments'
     | '/quotes/$comparisonId'
@@ -271,6 +283,7 @@ export interface RootRouteChildren {
   QuotesRoute: typeof QuotesRouteWithChildren;
   ShipmentsRoute: typeof ShipmentsRouteWithChildren;
   UpcomingShipmentsRoute: typeof UpcomingShipmentsRoute;
+  AdminSampleLabelsRoute: typeof AdminSampleLabelsRoute;
   AdminShippingProvidersRoute: typeof AdminShippingProvidersRoute;
   AdminUpcomingShipmentsRoute: typeof AdminUpcomingShipmentsRoute;
   AdminAccountsAccountIdRoute: typeof AdminAccountsAccountIdRoute;
@@ -330,6 +343,13 @@ declare module '@tanstack/react-router' {
       path: '/upcoming-shipments';
       fullPath: '/upcoming-shipments';
       preLoaderRoute: typeof UpcomingShipmentsRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/admin/sample-labels': {
+      id: '/admin/sample-labels';
+      path: '/admin/sample-labels';
+      fullPath: '/admin/sample-labels';
+      preLoaderRoute: typeof AdminSampleLabelsRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/admin/shipping-providers': {
@@ -463,6 +483,7 @@ const rootRouteChildren: RootRouteChildren = {
   QuotesRoute: QuotesRouteWithChildren,
   ShipmentsRoute: ShipmentsRouteWithChildren,
   UpcomingShipmentsRoute: UpcomingShipmentsRoute,
+  AdminSampleLabelsRoute: AdminSampleLabelsRoute,
   AdminShippingProvidersRoute: AdminShippingProvidersRoute,
   AdminUpcomingShipmentsRoute: AdminUpcomingShipmentsRoute,
   AdminAccountsAccountIdRoute: AdminAccountsAccountIdRoute,
