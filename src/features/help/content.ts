@@ -276,6 +276,53 @@ export const guides: Record<HelpCategory, Guide[]> = {
   ],
   administration: [
     {
+      id: 'sample-labels',
+      title: 'Create sample labels',
+      screenshot: 'sample-labels',
+      intro:
+        'Open Tools → Sample Labels. One workspace holds the current batch until you clear it or confirm leaving.',
+      steps: [
+        {
+          title: 'Look up a sample',
+          text: 'Enter the exact GRD sample number. Select ingredients, enter copies and choose Add to batch. Confirm merging when an ingredient from the same sample is already in the batch.',
+        },
+        {
+          title: 'Review the batch',
+          text: 'Change quantities or edit the printed name. Restore original brings back the Airtable name. Automatic starts at your chosen slot and continues onto additional sheets.',
+        },
+        {
+          title: 'Place and print',
+          text: 'Custom keeps the current positions. Select a label and then an empty slot to move it, or reset placements and click a slot for each copy. Leave used slots empty. Click sheet thumbnails to switch pages.',
+        },
+      ],
+      tips: [
+        'Choose Preview PDF after placing every copy. Choose whether to keep completely empty sheets. Review the final PDF and print on Avery 5163, US Letter, portrait, at Actual size (100%) with Fit to page off.',
+        'Printing and downloading keep your editable batch open. Leaving the workspace discards it. Edits to label text apply only to the batch.',
+      ],
+    },
+    {
+      id: 'sample-labels-print',
+      title: 'Preview and print sample labels',
+      screenshot: 'sample-labels-print',
+      intro:
+        'Select Preview PDF when every copy has a position. The preview shows the PDF that will be printed.',
+      steps: [
+        {
+          title: 'Check the printer settings',
+          text: 'Load Avery 5163 stock. Choose US Letter, portrait, Actual size (100%) and turn off Fit to page. For a new printer, compare a plain-paper test sheet with your label stock.',
+        },
+        {
+          title: 'Review the sheets',
+          text: 'Use Next and Previous to check placement on each sheet. Zoom changes the preview only. Choose Back to placement to make corrections.',
+        },
+        {
+          title: 'Download or print',
+          text: 'Download PDF saves a copy. Print opens printing or your browser’s PDF viewer. If the viewer opens, choose its Print command. Your batch stays available in the dashboard.',
+        },
+      ],
+      tips: [],
+    },
+    {
       id: 'accounts',
       title: 'Manage employee accounts',
       screenshot: 'accounts',
