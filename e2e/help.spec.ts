@@ -70,6 +70,8 @@ test('admins can read Administration guides; all guide screenshots load', async 
       const summary = summaries.nth(i);
       if ((await summary.getAttribute('aria-expanded')) !== 'true') await summary.click();
     }
+    if (category === 'administration')
+      await expect(page.getByText(/EchoSync Shipper API/)).toBeVisible();
     const images = page.locator('main img');
     expect(await images.count()).toBeGreaterThan(0);
     for (const image of await images.all()) {

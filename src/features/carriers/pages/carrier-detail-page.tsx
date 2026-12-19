@@ -3,7 +3,7 @@ import { PageHeader } from '@components/layout/page-header';
 import { useSession } from '@features/auth';
 import { getCarrier } from '@features/carriers/api';
 import { CarrierEditor } from '@features/carriers/carrier-editor';
-import { settingLabels, settings } from '@features/carriers/schemas';
+import { fetchModeLabel, settingLabels, settings } from '@features/carriers/schemas';
 import { liveQuery } from '@features/tracking-updates';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
@@ -111,15 +111,17 @@ function CarrierDetail({ carrierId }: { carrierId: string }) {
                           {settingLabels[key as keyof typeof settingLabels]}
                         </Typography>
                         <Typography component="dd" sx={{ m: 0 }}>
-                          {value === null
-                            ? 'Not set'
-                            : typeof value === 'boolean'
-                              ? value
-                                ? key === 'isActive'
-                                  ? 'Active'
-                                  : 'Enabled'
-                                : 'Disabled'
-                              : value}
+                          {key === 'fetchMode'
+                            ? fetchModeLabel(carrier.fetchMode)
+                            : value === null
+                              ? 'Not set'
+                              : typeof value === 'boolean'
+                                ? value
+                                  ? key === 'isActive'
+                                    ? 'Active'
+                                    : 'Enabled'
+                                  : 'Disabled'
+                                : value}
                         </Typography>
                       </Box>
                     ))}

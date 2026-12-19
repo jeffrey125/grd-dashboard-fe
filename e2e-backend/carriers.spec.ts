@@ -174,3 +174,39 @@ for (const origin of ['http://localhost:4175', 'http://localhost:4176']) {
     }
   });
 }
+
+test('an admin saves EchoSync API mode and the real carrier API returns it', async ({
+  page,
+  context,
+}) => {
+  const origin = 'http://localhost:4175';
+  await page.goto('/admin/carriers');
+  await page.getByLabel('Email', { exact: true }).fill('frontend-carriers-4175-admin@example.test');
+  await page.getByLabel('Password', { exact: true }).fill('admin fixture password');
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  await page.getByRole('link', { name: 'EchoShip', exact: true }).click();
+
+  const id = new URL(page.url()).pathname.split('/').at(-1);
+  const endpoint = `${api}/carriers/${id}`;
+  const before = carrierSchema.parse(await (await context.request.get(endpoint)).json());
+
+  expect(before.code).toBe('echoship');
+  try {
+    await page.getByRole('button', { name: 'Edit carrier' }).click();
+    await page.getByLabel('Fetch mode', { exact: true }).selectOption('api');
+    await page.getByRole('button', { name: 'Save changes' }).click();
+    await expect(page.locator('dd').filter({ hasText: /^API$/ })).toBeVisible();
+    const saved = carrierSchema.parse(await (await context.request.get(endpoint)).json());
+
+    expect(saved.fetchMode).toBe('api');
+    expect(saved.isActive).toBe(before.isActive);
+    await page.reload();
+    await expect(page.locator('dd').filter({ hasText: /^API$/ })).toBeVisible();
+  } finally {
+    const restored = await context.request.patch(endpoint, {
+      headers: { Origin: origin },
+      data: { fetchMode: before.fetchMode },
+    });
+    expect(restored.status()).toBe(200);
+  }
+});

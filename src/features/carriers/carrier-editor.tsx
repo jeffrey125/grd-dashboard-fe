@@ -260,13 +260,16 @@ export function CarrierEditor({
               helperText={
                 carrier.code === 'ups'
                   ? 'UPS supports request mode only.'
-                  : 'Browser mode requires the operator-configured browser integration.'
+                  : carrier.code === 'echoship'
+                    ? 'Before enabling API, confirm the worker has EchoSync credentials. Request and Browser use the EchoShip portal.'
+                    : 'Browser mode requires the operator-configured browser integration.'
               }
             >
               <option value="request">Request</option>
               {['echoship', 'ffe'].includes(carrier.code) && (
                 <option value="browser">Browser</option>
               )}
+              {carrier.code === 'echoship' && <option value="api">API</option>}
             </TextField>
             {(['notFoundPauseThreshold', 'pollIntervalMinutes', 'rateLimitPerMinute'] as const).map(
               (field) => (

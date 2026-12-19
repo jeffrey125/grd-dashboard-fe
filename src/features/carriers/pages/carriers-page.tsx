@@ -2,6 +2,7 @@ import { safeError } from '@api/api';
 import { PageHeader } from '@components/layout/page-header';
 import { useSession } from '@features/auth';
 import { getCarrierSettings } from '@features/carriers/api';
+import { fetchModeLabel } from '@features/carriers/schemas';
 import { liveQuery } from '@features/tracking-updates';
 import Alert from '@mui/material/Alert';
 import Button from '@mui/material/Button';
@@ -73,7 +74,7 @@ export function CarriersPage() {
                     'Manual entries — no automatic checks'
                   ) : (
                     <>
-                      Fetch mode: {carrier.fetchMode} · Configured interval:{' '}
+                      Fetch mode: {fetchModeLabel(carrier.fetchMode)} · Configured interval:{' '}
                       {carrier.pollIntervalMinutes} minutes
                     </>
                   )}
@@ -104,7 +105,9 @@ export function CarriersPage() {
                           ? 'Automatically disabled: session failures'
                           : 'Disabled'}
                     </TableCell>
-                    <TableCell>{carrier.code === 'other' ? 'Manual' : carrier.fetchMode}</TableCell>
+                    <TableCell>
+                      {carrier.code === 'other' ? 'Manual' : fetchModeLabel(carrier.fetchMode)}
+                    </TableCell>
                     <TableCell>
                       {carrier.code === 'other'
                         ? 'Not applicable'

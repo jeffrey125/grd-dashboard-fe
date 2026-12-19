@@ -296,3 +296,28 @@ test('admin safeguards save independently and display automatic disable reasons'
     sessionFailureDisableEnabled: false,
   });
 });
+
+test('EchoShip admins can select API separately from Request and Browser', async ({ page }) => {
+  const state = await setup(page);
+  Object.assign(state.row, { name: 'EchoShip', code: 'echoship' });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await detail(page);
+
+  const mode = page.getByLabel('Fetch mode', { exact: true });
+  await expect(mode).toHaveValue('request');
+  await expect(page.getByText(/confirm the worker has EchoSync credentials/)).toBeVisible();
+  await expect(mode.locator('option')).toHaveText(['Request', 'Browser', 'API']);
+  await mode.selectOption('api');
+  await page.getByRole('button', { name: 'Save changes' }).click();
+  const saved = page.locator('dd').filter({ hasText: /^API$/ });
+  await expect(saved).toBeVisible();
+  expect(state.patches).toEqual([{ fetchMode: 'api' }]);
+  await page.reload();
+  await expect(saved).toBeVisible();
+  await page.getByRole('button', { name: 'Edit carrier' }).click();
+  await expect(mode).toHaveValue('api');
+  await mode.selectOption('browser');
+  await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await expect(saved).toBeVisible();
+  expect(state.patches).toHaveLength(1);
+});
