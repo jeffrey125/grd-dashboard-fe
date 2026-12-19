@@ -5,7 +5,7 @@ const date = z.iso.date().nullable();
 export const runSchema = z.object({
   externalId: z.uuidv4(),
   trigger: z.enum(['manual', 'scheduled']),
-  fetchMode: z.enum(['request', 'browser']).nullable(),
+  fetchMode: z.enum(['request', 'browser', 'api']).nullable(),
   status: z.enum(['queued', 'running', 'succeeded', 'partially_succeeded', 'failed', 'cancelled']),
   attemptCount: z.number().int().nonnegative(),
   createdAt: timestamp,

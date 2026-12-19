@@ -14,7 +14,7 @@ const settingsSchema = z.strictObject({
   failurePauseThreshold: z.number().int().min(1).max(10),
   sessionFailureDisableEnabled: z.boolean(),
   sessionFailureDisableThreshold: z.number().int().min(1).max(10),
-  fetchMode: z.enum(['request', 'browser']),
+  fetchMode: z.enum(['request', 'browser', 'api']),
   notFoundPauseThreshold: integer(2),
   pollIntervalMinutes: integer(1),
   rateLimitPerMinute: integer(1).nullable(),
@@ -59,6 +59,7 @@ export function settingsFor(code: string) {
   return settingsSchema.superRefine((value, context) => {
     if (
       !['ups', 'echoship', 'ffe', 'other'].includes(code) ||
+      (value.fetchMode === 'api' && code !== 'echoship') ||
       (code === 'ups' && value.fetchMode !== 'request')
     )
       context.addIssue({
@@ -71,3 +72,7 @@ export function settingsFor(code: string) {
 export const patchSchema = settingsSchema
   .partial()
   .refine((value) => Object.keys(value).length > 0, 'Change at least one setting.');
+
+export function fetchModeLabel(mode: Carrier['fetchMode']) {
+  return mode === 'api' ? 'API' : mode;
+}

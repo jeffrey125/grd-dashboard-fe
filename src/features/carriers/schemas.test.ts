@@ -54,6 +54,9 @@ describe('carrier settings contract', () => {
       expect(
         settingsFor(code).safeParse({ ...settings(carrierFixture), fetchMode: 'browser' }).success,
       ).toBe(code !== 'ups');
+      expect(
+        settingsFor(code).safeParse({ ...settings(carrierFixture), fetchMode: 'api' }).success,
+      ).toBe(code === 'echoship');
     }
     expect(
       patchSchema.parse({

@@ -288,8 +288,8 @@ and preserve newer revisions during acknowledgement races.
 
 Use existing backend validation: name 1–100 trimmed characters; not-found threshold
 integer 2–32767; poll interval integer 1–32767 minutes; rate limit integer 1–32767
-or null. Only RPM accepts explicit null. Fetch mode is request for UPS, request or
-browser for EchoShip/FFE. Code and UUID are read-only. Adapter minimum intervals
+or null. Only RPM accepts explicit null. UPS uses request. FFE supports request or browser. EchoShip also offers
+`api` for EchoSync alongside its request and browser portal modes. Code and UUID are read-only. Adapter minimum intervals
 can exceed configured values; label scheduling as approximate, not an exact timer.
 After editing, invalidate carrier data locally; existing SSE has no carrier event,
 so also refresh on focus/reconnect. Account mutations have similar explicit
