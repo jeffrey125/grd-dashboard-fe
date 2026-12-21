@@ -22,6 +22,7 @@ import { updateCarrier } from './api';
 import {
   type Carrier,
   changedSettings,
+  fetchModeLabel,
   type Settings,
   settingLabels,
   settings,
@@ -259,13 +260,15 @@ export function CarrierEditor({
               slotProps={{ select: { native: true }, inputLabel: { shrink: true } }}
               helperText={
                 carrier.code === 'ups'
-                  ? 'UPS supports request mode only.'
+                  ? 'UPS always uses the UPS Tracking API.'
                   : carrier.code === 'echoship'
                     ? 'Before enabling API, confirm the worker has EchoSync credentials. Request and Browser use the EchoShip portal.'
                     : 'Browser mode requires the operator-configured browser integration.'
               }
             >
-              <option value="request">Request</option>
+              <option value="request">
+                {carrier.code === 'ups' ? fetchModeLabel(carrier) : 'Request'}
+              </option>
               {['echoship', 'ffe'].includes(carrier.code) && (
                 <option value="browser">Browser</option>
               )}

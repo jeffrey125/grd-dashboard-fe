@@ -112,7 +112,7 @@ function CarrierDetail({ carrierId }: { carrierId: string }) {
                         </Typography>
                         <Typography component="dd" sx={{ m: 0 }}>
                           {key === 'fetchMode'
-                            ? fetchModeLabel(carrier.fetchMode)
+                            ? fetchModeLabel(carrier)
                             : value === null
                               ? 'Not set'
                               : typeof value === 'boolean'

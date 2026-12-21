@@ -64,11 +64,17 @@ test('carrier list, read-only identity, nullable RPM, validation and both themes
 }) => {
   const state = await setup(page);
   await page.goto('/admin/carriers');
+  await expect(page.getByText(/^(API|Fetch mode: API · Configured interval: .+)$/)).toBeVisible();
   await page.getByRole('link', { name: 'UPS', exact: true }).click();
+  await expect(page.locator('dd').filter({ hasText: /^API$/ })).toBeVisible();
   await expect(page.getByLabel('UUID', { exact: true })).toHaveAttribute('readonly', '');
   await expect(page.getByLabel('Code', { exact: true })).toHaveAttribute('readonly', '');
   await page.getByRole('button', { name: 'Edit carrier' }).click();
-  await expect(page.getByLabel('Fetch mode', { exact: true })).toBeDisabled();
+  const mode = page.getByLabel('Fetch mode', { exact: true });
+  await expect(mode).toBeDisabled();
+  await expect(mode).toHaveValue('request');
+  await expect(mode.locator('option')).toHaveText(['API']);
+  await expect(page.getByText(/UPS always uses the UPS Tracking API/)).toBeVisible();
   await page.getByLabel('Not-found pause threshold', { exact: true }).fill('1');
   await page.getByRole('button', { name: 'Save changes' }).click();
   expect(state.patches).toHaveLength(0);

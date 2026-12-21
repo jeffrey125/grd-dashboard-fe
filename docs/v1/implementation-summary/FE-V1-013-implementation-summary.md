@@ -1,5 +1,16 @@
 # FE-V1-013 implementation summary
 
+## UPS fetch mode label
+
+The carrier list, detail view and locked editor show **API** for UPS. The
+backend still receives the existing `request` value if a mode is supplied.
+Saving unrelated settings omits the mode. Admin Help explains the fixed mode.
+
+The new list assertion failed on desktop and mobile before the fix.
+`pnpm check` passed with 269 tests, and `pnpm build` passed.
+`pnpm exec playwright test e2e/carriers.spec.ts e2e/help.spec.ts --workers=4`
+passed all 26 checks, including the unchanged Help markers and role restrictions.
+
 ## Summary
 
 Implemented Admin carrier list/details and settings editing on `feature/dashboard-v1`.
