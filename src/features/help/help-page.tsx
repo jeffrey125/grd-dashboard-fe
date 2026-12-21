@@ -170,7 +170,12 @@ function GuideCard({ guide, initialOpen }: { guide: Guide; initialOpen: boolean 
               <Typography sx={{ fontWeight: 700, mb: 1 }}>Good to know</Typography>
               <Box component="ul" sx={{ m: 0, pl: 2.5, '& li + li': { mt: 1 } }}>
                 {guide.tips.map((tip) => (
-                  <Typography component="li" variant="body2" key={tip}>
+                  <Typography
+                    component="li"
+                    variant="body2"
+                    key={tip}
+                    sx={{ overflowWrap: 'anywhere' }}
+                  >
                     {tip}
                   </Typography>
                 ))}

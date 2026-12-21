@@ -1,4 +1,4 @@
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { accountFixture } from '@test/auth-fixture';
 import { installLiveFixture } from './live-fixture';
@@ -71,7 +71,11 @@ test('admin places additional copies and reviews the PDF without losing the batc
   await page.getByRole('button', { name: 'Preview PDF' }).click();
   await expect(page.locator('.react-pdf__Page canvas')).toBeVisible();
   expect(positions).toEqual([1, 2, 3, 6, 9].map((slot) => ({ page: 0, slot })));
-  await expect(page.getByRole('link', { name: 'Download PDF' })).toBeVisible();
+  const downloading = page.waitForEvent('download');
+  await page.getByRole('link', { name: 'Download PDF' }).click();
+  const download = await downloading;
+  expect(download.suggestedFilename()).toBe('AveryLabel_GRDSample_15483.pdf');
+  expect(await readFile(await download.path())).toEqual(pdf);
   await page.getByRole('button', { name: 'Back to placement' }).click();
   await expect(page.getByLabel('Quantity', { exact: true })).toHaveValue('5');
   await page.getByRole('button', { name: 'Add to batch' }).click();
@@ -93,4 +97,38 @@ test('admin places additional copies and reviews the PDF without losing the batc
   await page.getByRole('link', { name: 'Help', exact: true }).click();
   await page.getByRole('button', { name: 'Discard and leave' }).click();
   await expect(page).toHaveURL(/help/);
+});
+
+test('Download PDF lists the distinct sample numbers from the previewed batch', async ({
+  page,
+}) => {
+  await installLiveFixture(page);
+  await page.route('**/api/v1/auth/me', (route) =>
+    route.fulfill({ json: { ...accountFixture, role: 'admin' } }),
+  );
+  await page.route('**/admin/sample-labels/samples/*', (route) => {
+    const sampleNumber = route.request().url().split('/').at(-1);
+    return route.fulfill({
+      json: { sampleNumber, ingredients: [{ id: 'ginger', name: 'Ginger' }] },
+    });
+  });
+  const pdf = await page.pdf();
+  await page.route('**/admin/sample-labels/pdf', (route) =>
+    route.fulfill({ body: pdf, contentType: 'application/pdf' }),
+  );
+  await page.goto('/admin/sample-labels');
+  for (const number of ['15559', '15560', '15561', '15562']) {
+    await page.getByLabel('Sample number').fill(number);
+    await page.getByRole('button', { name: 'Search', exact: true }).click();
+    await expect(page.getByText(`Sample #${number}`, { exact: true })).toBeVisible();
+    await page.getByRole('checkbox', { name: 'Ginger' }).check();
+    await page.getByRole('button', { name: 'Add to batch' }).click();
+  }
+  await page.getByRole('button', { name: 'Preview PDF' }).click();
+  await expect(page.locator('.react-pdf__Page canvas')).toBeVisible();
+  const downloading = page.waitForEvent('download');
+  await page.getByRole('link', { name: 'Download PDF' }).click();
+  const download = await downloading;
+  expect(download.suggestedFilename()).toBe('AveryLabel_GRDSample_15559_15560_15561_15562.pdf');
+  expect(await readFile(await download.path())).toEqual(pdf);
 });

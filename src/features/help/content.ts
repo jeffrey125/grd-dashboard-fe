@@ -320,7 +320,10 @@ export const guides: Record<HelpCategory, Guide[]> = {
           text: 'Download PDF saves a copy. Print opens printing or your browser’s PDF viewer. If the viewer opens, choose its Print command. Your batch stays available in the dashboard.',
         },
       ],
-      tips: [],
+      tips: [
+        'Download PDF lists each sample number once in batch order, even when you print multiple ingredients or copies. For example, four samples could produce AveryLabel_GRDSample_15559_15560_15561_15562.pdf.',
+        'For long filenames, a suffix such as _plus12 means the PDF includes 12 more sample numbers.',
+      ],
     },
     {
       id: 'accounts',
