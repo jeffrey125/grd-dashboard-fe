@@ -73,6 +73,8 @@ export const patchSchema = settingsSchema
   .partial()
   .refine((value) => Object.keys(value).length > 0, 'Change at least one setting.');
 
-export function fetchModeLabel(mode: Carrier['fetchMode']) {
-  return mode === 'api' ? 'API' : mode;
+export function fetchModeLabel({ code, fetchMode }: Pick<Carrier, 'code' | 'fetchMode'>) {
+  // UPS uses the Tracking API even though its only wire value is "request".
+  if (code === 'ups' && fetchMode === 'request') return 'API';
+  return fetchMode === 'api' ? 'API' : fetchMode;
 }

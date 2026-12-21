@@ -74,7 +74,7 @@ export function CarriersPage() {
                     'Manual entries — no automatic checks'
                   ) : (
                     <>
-                      Fetch mode: {fetchModeLabel(carrier.fetchMode)} · Configured interval:{' '}
+                      Fetch mode: {fetchModeLabel(carrier)} · Configured interval:{' '}
                       {carrier.pollIntervalMinutes} minutes
                     </>
                   )}
@@ -106,7 +106,7 @@ export function CarriersPage() {
                           : 'Disabled'}
                     </TableCell>
                     <TableCell>
-                      {carrier.code === 'other' ? 'Manual' : fetchModeLabel(carrier.fetchMode)}
+                      {carrier.code === 'other' ? 'Manual' : fetchModeLabel(carrier)}
                     </TableCell>
                     <TableCell>
                       {carrier.code === 'other'

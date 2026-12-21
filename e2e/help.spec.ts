@@ -70,8 +70,12 @@ test('admins can read Administration guides; all guide screenshots load', async 
       const summary = summaries.nth(i);
       if ((await summary.getAttribute('aria-expanded')) !== 'true') await summary.click();
     }
-    if (category === 'administration')
+    if (category === 'administration') {
       await expect(page.getByText(/EchoSync Shipper API/)).toBeVisible();
+      const guide = page.locator('#sales-reps-content');
+      await expect(guide.getByText(/UPS always uses the UPS Tracking API/)).toBeVisible();
+      await expect(guide.locator('figure div[aria-hidden="true"]')).toHaveText(['1', '2']);
+    }
     const images = page.locator('main img');
     expect(await images.count()).toBeGreaterThan(0);
     for (const image of await images.all()) {

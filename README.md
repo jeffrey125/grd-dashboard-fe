@@ -293,8 +293,9 @@ privately; no email is sent. Required replacement is displayed on list and detai
 Admins can use `/admin/carriers` and `/admin/carriers/$carrierId`. The three-carrier
 catalog uses a desktop table and mobile cards. Details start read-only, with
 Edit/Save/Cancel for name, active state, fetch mode, not-found threshold, interval
-and nullable RPM. Code/UUID stay read-only; only RPM can be cleared. UPS supports
-request mode; EchoShip/FFE support request/browser. Disabling requires confirmation
+and nullable RPM. Code/UUID stay read-only; only RPM can be cleared. UPS shows
+API as its only fetch mode. EchoShip and FFE support Request and Browser, and
+EchoShip also supports API. Disabling requires confirmation
 and does not hide existing shipments. Timing guidance explains provider minimums
 and approximate worker scheduling.
 

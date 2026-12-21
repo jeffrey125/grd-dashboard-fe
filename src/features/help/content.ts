@@ -361,6 +361,7 @@ export const guides: Record<HelpCategory, Guide[]> = {
       ],
       tips: [
         'Carriers: review and edit the supported carrier settings. Disabling a carrier prevents new checks and additions without hiding existing shipments.',
+        'UPS always uses the UPS Tracking API. Its fetch mode can’t be changed.',
         'For EchoShip, open Carriers → EchoShip → Edit carrier. Choose API under Fetch mode to track through the EchoSync Shipper API. Use eight-digit Echo Load IDs. Confirm the worker has EchoSync credentials before enabling API mode. Missing credentials can stop tracking for all carriers. Request automates portal requests and Browser opens the portal in Chromium. The next run uses the selected mode.',
         'Quote providers: when Quote Compare is enabled, Admins manage supported provider settings and connections. Review validation and connection results before saving changes.',
         'Sales Rep email is contact information, not an automatic synchronization with employee accounts.',
