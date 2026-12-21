@@ -71,6 +71,16 @@ test('admins can read Administration guides; all guide screenshots load', async 
       if ((await summary.getAttribute('aria-expanded')) !== 'true') await summary.click();
     }
     if (category === 'administration') {
+      const printGuide = page.getByRole('region', { name: 'Preview and print sample labels' });
+      await expect(
+        printGuide.getByText(/AveryLabel_GRDSample_15559_15560_15561_15562\.pdf/),
+      ).toBeVisible();
+      await expect(printGuide.locator('figure div[aria-hidden="true"]')).toHaveText([
+        '1',
+        '2',
+        '3',
+      ]);
+      expect(await printGuide.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true);
       await expect(page.getByText(/EchoSync Shipper API/)).toBeVisible();
       const guide = page.locator('#sales-reps-content');
       await expect(guide.getByText(/UPS always uses the UPS Tracking API/)).toBeVisible();

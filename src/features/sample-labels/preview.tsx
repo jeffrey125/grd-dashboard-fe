@@ -5,7 +5,7 @@ import { Document, Page, pdfjs } from 'react-pdf';
 
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 
-export default function Preview({ blob, close }: { blob: Blob; close: () => void }) {
+export default function Preview({ file, close }: { file: File; close: () => void }) {
   const [url, setUrl] = useState('');
   const [page, setPage] = useState(1),
     [total, setTotal] = useState(1),
@@ -13,10 +13,10 @@ export default function Preview({ blob, close }: { blob: Blob; close: () => void
   const printFrame = useRef<HTMLIFrameElement>(null);
   const [canPrint, setCanPrint] = useState(false);
   useEffect(() => {
-    const value = URL.createObjectURL(blob);
+    const value = URL.createObjectURL(file);
     setUrl(value);
     return () => URL.revokeObjectURL(value);
-  }, [blob]);
+  }, [file]);
   return (
     <Dialog open fullScreen onClose={close} aria-labelledby="label-preview-title">
       <DialogTitle id="label-preview-title">Print preview</DialogTitle>
@@ -42,7 +42,7 @@ export default function Preview({ blob, close }: { blob: Blob; close: () => void
             <Button disabled={zoom >= 2} onClick={() => setZoom(zoom + 0.25)}>
               Zoom in
             </Button>
-            <Button component="a" href={url} download="grd-sample-labels.pdf">
+            <Button component="a" href={url} download={file.name}>
               Download PDF
             </Button>
             <Button

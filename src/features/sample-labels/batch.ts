@@ -7,6 +7,23 @@ export interface Entry {
   original: string;
   quantity: number;
 }
+
+export function labelPdfFilename(rows: readonly Entry[]) {
+  const numbers = new Set(rows.map((row) => row.sampleNumber));
+  let stem = `AveryLabel_GRDSample_${[...numbers].join('_')}`;
+  let suffix = '.pdf';
+  let omitted = 0;
+
+  // Keep complete sample numbers and leave space for browser-added copy suffixes.
+  while (stem.length + suffix.length > 240) {
+    stem = stem.slice(0, stem.lastIndexOf('_'));
+    omitted += 1;
+    suffix = `_plus${omitted}.pdf`;
+  }
+
+  return stem + suffix;
+}
+
 export const entryKey = (row: Entry) => `${row.sampleNumber}-${row.ingredientId}`;
 const copyKey = (row: Entry, copy: number) => `${entryKey(row)}/${copy}`;
 export const copies = (rows: Entry[]) =>

@@ -1,6 +1,6 @@
 import { type ApiClient, ApiError } from '@api/api';
 import { z } from 'zod';
-import { copies, type Entry, type Slots } from './batch';
+import { copies, type Entry, labelPdfFilename, type Slots } from './batch';
 
 const sample = z.object({
   sampleNumber: z.string(),
@@ -53,5 +53,5 @@ export async function renderPdf(
       sheetCount: compact ? pages.length : sheets,
     },
   });
-  return new Blob([bytes], { type: 'application/pdf' });
+  return new File([bytes], labelPdfFilename(rows), { type: 'application/pdf' });
 }

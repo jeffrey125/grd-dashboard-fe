@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { assign, copies, type Entry, makeBatch, sequential, updateRows } from './batch';
+import {
+  assign,
+  copies,
+  type Entry,
+  labelPdfFilename,
+  makeBatch,
+  sequential,
+  updateRows,
+} from './batch';
 
 const ginger: Entry = {
   sampleNumber: '15483',
@@ -15,6 +23,24 @@ const garlic: Entry = {
   original: 'Garlic',
   quantity: 1,
 };
+
+describe('label PDF filenames', () => {
+  it('keeps first-seen order across ingredients and copies', () => {
+    const rows = [garlic, ginger, { ...ginger, sampleNumber: garlic.sampleNumber }];
+    expect(labelPdfFilename(rows)).toBe('AveryLabel_GRDSample_15484_15483.pdf');
+  });
+
+  it('keeps whole numbers and counts omitted samples for a full batch', () => {
+    const rows = Array.from({ length: 1000 }, (_, index) => ({
+      ...garlic,
+      sampleNumber: String(10000 + index),
+    }));
+    const filename = labelPdfFilename(rows);
+    const included = rows.slice(0, 34).map((row) => row.sampleNumber);
+    expect(filename).toBe(`AveryLabel_GRDSample_${included.join('_')}_plus966.pdf`);
+    expect(filename.length).toBeLessThanOrEqual(240);
+  });
+});
 
 describe('custom label placements', () => {
   it('removes the last assignment first and preserves the other ingredient when quantity decreases', () => {

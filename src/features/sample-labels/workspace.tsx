@@ -64,7 +64,7 @@ export function SampleLabelsPage() {
     all.find((c) => c.key === moving)?.key ?? all.find((c) => slots[c.key] === undefined)?.key;
   const [notice, setNotice] = useState('');
   const [choice, setChoice] = useState<Choice>();
-  const [blob, setBlob] = useState<Blob>();
+  const [file, setFile] = useState<File>();
   const [edit, setEdit] = useState<Entry>();
   const blocker = useBlocker({
     shouldBlockFn: () => rows.length > 0,
@@ -81,7 +81,7 @@ export function SampleLabelsPage() {
   }, [rows.length]);
   const pdf = useMutation({
     mutationFn: (compact: boolean) => renderPdf(session.client, rows, slots, sheets, compact),
-    onSuccess: setBlob,
+    onSuccess: setFile,
   });
   const confirm = (title: string, text: string, label: string, run: () => void) =>
     setChoice({ title, text, actions: [{ label, run }] });
@@ -376,9 +376,9 @@ export function SampleLabelsPage() {
           <Button onClick={() => blocker.proceed?.()}>Discard and leave</Button>
         </DialogActions>
       </Dialog>
-      {blob && (
+      {file && (
         <Suspense fallback={<Typography>Loading PDF viewer…</Typography>}>
-          <Preview blob={blob} close={() => setBlob(undefined)} />
+          <Preview file={file} close={() => setFile(undefined)} />
         </Suspense>
       )}
     </Stack>
